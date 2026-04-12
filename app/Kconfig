@@ -7,6 +7,7 @@ if LED_SUBSYSTEM
 ##########
 #LED blink speed choice
 ##########
+
 choice
   prompt "LED blink speed"
   default BLINK_SLEEP_TIME_1000_MS
@@ -27,6 +28,40 @@ config BLINK_SLEEP_TIME_MS
   default 0
 
 
+##########
+#LED advanced settings menu configuration
+##########
+
+menuconfig LED_ADVANCED_SETTINGS
+  bool "Advanced LED Settings"
+  default n
+
+if LED_ADVANCED_SETTINGS
+
+config LED_BRIGHTNESS
+  int "LED Brightness (0-100)"
+  range 0 100
+  default 100
+
+config LED_FADE_DURATION
+  int "LED Fade Duration (ms)"
+  range 0 1000
+  default 500
+
+menu "Expert settings"
+  visible if LED_ADVANCED_SETTINGS
+
+config LED_DEBUGGING
+  bool "Enable LED debugging"
+  default n
+
+config LED_BLINK_PATTERN
+  bool "Custom blink pattern"
+  default n
+
+endmenu
+
+endif #LED_ADVANCED_SETTINGS
 
 endif #LED_SUBSYSTEM
 
