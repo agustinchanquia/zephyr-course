@@ -1,0 +1,6 @@
+board:
+  name: copy_board
+  full_name: Copy-Board
+  vendor: iomico
+  socs:
+  - name: esp32
